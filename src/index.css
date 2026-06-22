@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+
+/* --- Палитра приложения (тёмная база) --- */
+@theme {
+  --color-bg: #0b0f17;
+  --color-surface: #131a26;
+  --color-surface-2: #1b2434;
+  --color-border: #243044;
+  --color-fg: #e6edf6;
+  --color-muted: #8b97a8;
+  --color-accent: #2dd4bf;
+  --color-accent-strong: #14b8a6;
+  --color-danger: #f87171;
+  --color-warning: #fbbf24;
+}
+
+/* --- Базовые стили: всегда тёмная тема, mobile-first --- */
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* учитываем вырезы/системные панели на Android */
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* убираем подсветку тапа на мобильных */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
